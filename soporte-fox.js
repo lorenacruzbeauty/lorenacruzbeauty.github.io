@@ -108,7 +108,7 @@
 
   function draw() {
     if (!state.host) return;
-    if (!state.logged) { state.box.innerHTML = ''; return; }
+    if (!state.logged) { state.box.replaceChildren(); return; }
     var html = '<button class="fab" data-a="open" aria-haspopup="dialog">' + esc(state.opts.label || 'Pedir soporte') + '</button>';
     if (state.open) {
       html += '<div class="ov" data-a="ov"><div class="card" role="dialog" aria-modal="true" aria-labelledby="fx-t">' +
