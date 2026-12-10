@@ -2749,7 +2749,7 @@
     function emailDeSesion() {
       try {
         const datos = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-        return JSON.parse(decodeURIComponent(escape(atob(datos)))).email || "";
+        return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(datos), function (c) { return c.charCodeAt(0); }))).email || "";
       } catch (e) { return ""; }
     }
 
